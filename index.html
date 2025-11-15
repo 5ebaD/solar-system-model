@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Our Solar System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Our Solar System</h1>
+
+    <h2>1. Overview Model (Rough Scale)</h2>
+    <p>
+      This model shows all the planets in order from the Sun. The sizes and distances are relative,
+      but we have made some adjustments to fit all of our solar system on the web page. 
+    </p>
+    <p>
+      The sizes and distances are shown in a <strong>rough scale</strong> so everything can fit on the screen at once. 
+      To read what this model shows, please note:
+    </p>
+    <ul class="intro-list">
+      <li>The size of each circle shows which planets are bigger or smaller.</li>
+      <li>The spacing shows the order of the planets from the Sun.</li>
+    </ul>
+
+  </header>
+
+  <main>
+    <!-- 1. OVERVIEW MODEL -->
+    <section class="solar-wrapper">
+      <div class="space">
+        <div class="sun">Sun</div>
+
+        <div class="planet planet--mercury">
+          Mercury
+          <div class="tooltip">
+            <strong>Mercury</strong><br>
+            Year: 88 Earth days<br>
+            Day: ~59 Earth days
+          </div>
+        </div>
+
+        <div class="planet planet--venus">
+          Venus
+          <div class="tooltip">
+            <strong>Venus</strong><br>
+            Year: 225 Earth days<br>
+            Day: ~243 Earth days
+          </div>
+        </div>
+
+        <div class="planet planet--earth">
+          Earth
+          <div class="tooltip">
+            <strong>Earth</strong><br>
+            Year: 365 days<br>
+            Day: 24 hours
+          </div>
+        </div>
+
+        <div class="planet planet--mars">
+          Mars
+          <div class="tooltip">
+            <strong>Mars</strong><br>
+            Year: 687 Earth days<br>
+            Day: ~24.6 hours
+          </div>
+        </div>
+
+        <div class="planet planet--jupiter">
+          Jupiter
+          <div class="tooltip">
+            <strong>Jupiter</strong><br>
+            Year: ~11.9 Earth years<br>
+            Day: ~10 hours
+          </div>
+        </div>
+
+        <div class="planet planet--saturn">
+          Saturn
+          <div class="tooltip">
+            <strong>Saturn</strong><br>
+            Year: ~29.5 Earth years<br>
+            Day: ~11 hours
+          </div>
+        </div>
+
+        <div class="planet planet--uranus">
+          Uranus
+          <div class="tooltip">
+            <strong>Uranus</strong><br>
+            Year: ~84 Earth years<br>
+            Day: ~17 hours
+          </div>
+        </div>
+
+        <div class="planet planet--neptune">
+          Neptune
+          <div class="tooltip">
+            <strong>Neptune</strong><br>
+            Year: ~165 Earth years<br>
+            Day: ~16 hours
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DAYS & YEARS -->
+    <section class="day-year-notes">
+      <h2>2. Length of Days and Years on different Planets in our Solar system</h2>
+      <p>
+        <strong>What does a Year mean in space? What does a Day mean in Space?</strong>
+      </p>
+      <p>
+        We use the words day and year often, without giving much thought to what they mean. 
+      </p>
+      <p>
+        Because the planets have different distances from the sun, and so different size orbits, they take different amounts 
+        of time to travel around the sun. The inner planets take less time (because they have a smaller orbit) than 
+        the outer planets that have much larger orbits.
+      </p>
+      <p>
+        The planets spin around their axis (like a piece of melon on a skewer!) at different speeds, the length of a day is 
+        also different on different planets.
+      </p>
+      <ul>
+        <li>A <strong>year</strong> is one full orbit around the Sun.</li>
+        <li>A <strong>day</strong> is one full spin on the planet’s axis.</li>
+      </ul>
+      <p>
+        Hover over each planet in the overview model to see how long its day (spin) and year (orbit) are.
+        These values are based on real data, just rounded to make them easier to read.
+      </p>
+    </section>
+
+    <!-- 3. TRUE-SIZE STRIP -->
+    <section class="true-scale">
+      <h2>3. Actual Size Comparison (Tiny True-Scale)</h2>
+      <p>
+        This strip shows the true size ratios between the Sun, Earth, and Jupiter
+        (all shrunk down so they fit on one line).
+      </p>
+
+      <div class="true-scale-row">
+        <div class="ts-body ts-sun">Sun</div>
+        <div class="ts-body ts-earth">Earth</div>
+        <div class="ts-body ts-jupiter">Jupiter</div>
+      </div>
+
+      <p class="true-scale-note">
+        In real life, the Sun is about 109 times wider than Earth, and Jupiter is about 11 times wider than Earth.
+        These ratios are kept the same here, but everything is reduced in size. This helps show how huge the Sun is
+        without changing the overview model above.
+      </p>
+    </section>
+
+    <!-- 4. TRUE-DISTANCE STRIP -->
+    <section class="true-distance">
+      <h2>4. Actual Distance Comparison (True Distance Scale)</h2>
+      <p class="scale-note">
+        Real distances in space are incredibly huge. The Earth is about 150 million km from the Sun,
+        but Neptune is about 4.5 billion km away. If we used a true distance scale, Jupiter would be
+        several metres away and Neptune might be down the street!
+        That’s why this overview uses a <strong>compressed distance scale</strong>: the planets keep
+        their correct order, but the gaps are made smaller so everything fits on one screen.
+      </p>
+      <p>
+        This strip shows how far each planet really is from the Sun using a true scale:
+        <strong>1 AU (Astronomical Unit) = Earth's distance from the Sun</strong>.
+        The planets are placed at the correct distances from the Sun, but made very small so they fit on the page.
+        The horizontal position is accurate, and we move the labels up and down so they do not overlap.
+      </p>
+
+      <div class="distance-row">
+        <!-- AU values scaled so Sun is left-ish, Neptune right-ish.
+             Positions are proportional to real distances. -->
+        <div class="distance-body" style="left: 6%; top: 40px;">
+          <div class="dot sun-dot"></div>
+          <div class="dist-label">Sun</div>
+        </div>
+
+        <div class="distance-body" style="left: 7.1%; top: 155px;">
+          <div class="dot mercury-dot"></div>
+          <div class="dist-label">Mercury</div>
+        </div>
+
+        <div class="distance-body" style="left: 8.1%; top: 95px;">
+          <div class="dot venus-dot"></div>
+          <div class="dist-label">Venus</div>
+        </div>
+
+        <div class="distance-body" style="left: 8.9%; top: 125px;">
+          <div class="dot earth-dot"></div>
+          <div class="dist-label">Earth</div>
+        </div>
+
+        <div class="distance-body" style="left: 10.4%; top: 185px;">
+          <div class="dot mars-dot"></div>
+          <div class="dist-label">Mars</div>
+        </div>
+
+        <div class="distance-body" style="left: 21.2%; top: 60px;">
+          <div class="dot jupiter-dot"></div>
+          <div class="dist-label">Jupiter</div>
+        </div>
+
+        <div class="distance-body" style="left: 33.9%; top: 155px;">
+          <div class="dot saturn-dot"></div>
+          <div class="dist-label">Saturn</div>
+        </div>
+
+        <div class="distance-body" style="left: 62.1%; top: 80px;">
+          <div class="dot uranus-dot"></div>
+          <div class="dist-label">Uranus</div>
+        </div>
+
+        <div class="distance-body" style="left: 94%; top: 145px;">
+          <div class="dot neptune-dot"></div>
+          <div class="dist-label">Neptune</div>
+        </div>
+      </div>
+
+      <p class="true-distance-note">
+        Notice how close together the inner planets (Mercury, Venus, Earth, Mars) are compared to the huge gaps
+        between the outer planets. This is why we cannot show true distances in the big overview model:
+        the outer planets would be far off the screen!
+      </p>
+    </section>
+  </main>
+</body>
+</html>

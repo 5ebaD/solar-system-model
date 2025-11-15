@@ -1,0 +1,391 @@
+:root {
+  --au-scale: 120px; /* distance scale for overview model */
+  --sun-x: 160px;    /* x-position of Sun centre in overview */
+}
+
+/* Global reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Center header to match main width */
+.page-header {
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+/* Header and intro */
+.page-header h1 {
+  margin: 0 0 0.5rem;
+}
+
+.page-header h2 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.intro-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.intro-list li {
+  margin-bottom: 0.25rem;
+}
+
+.scale-note {
+  margin-top: 0.75rem;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+/* Overview model container */
+.solar-wrapper {
+  margin-top: 1.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #444;
+  padding: 1rem 0;
+  background: radial-gradient(circle at top, #222, #000 60%);
+}
+
+.space {
+  position: relative;
+  height: 650px;
+  width: 4000px; /* wide enough for all planets */
+}
+
+/* Sun and planets in overview */
+.sun,
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Make labels inside planets easy to read */
+.planet {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000;
+  text-shadow: 0 0 4px #fff;
+  cursor: pointer;
+  overflow: visible; /* don't clip text */
+}
+
+/* Slight boost for Venus label visibility */
+.planet--venus {
+  text-shadow: 0 0 6px rgba(255,255,255,0.95);
+}
+
+/* Sun: large but not fully true-scale */
+.sun {
+  width: 480px;
+  height: 480px;
+  left: var(--sun-x);
+  top: 325px;
+  background: #ffcc00;
+  border: 2px solid #ffaa00;
+  box-shadow: 0 0 40px rgba(255, 204, 0, 0.9);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Tooltips */
+.planet .tooltip {
+  display: none;
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  z-index: 100;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+.planet:hover .tooltip {
+  display: block;
+}
+
+.planet .tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #111 transparent transparent transparent;
+}
+
+/* Planet positions and rough size scale (x4) */
+
+/* Mercury (0.39 AU) */
+.planet--mercury {
+  left: calc(var(--sun-x) + 0.39 * var(--au-scale));
+  top: 325px;
+  width: 48px;
+  height: 48px;
+  background: #a9a9a9;
+}
+
+/* Venus (0.72 AU) */
+.planet--venus {
+  left: calc(var(--sun-x) + 0.72 * var(--au-scale));
+  top: 325px;
+  width: 88px;
+  height: 88px;
+  background: #f4e1a1;
+}
+
+/* Earth (1 AU) with green land */
+.planet--earth {
+  left: calc(var(--sun-x) + 1 * var(--au-scale));
+  top: 325px;
+  width: 96px;
+  height: 96px;
+
+  background:
+    radial-gradient(circle at 30% 40%, rgba(0, 150, 0, 0.85) 0%, rgba(0,150,0,0.85) 25%, transparent 26%),
+    radial-gradient(circle at 70% 60%, rgba(0, 130, 0, 0.85) 0%, rgba(0,130,0,0.85) 22%, transparent 23%),
+    radial-gradient(circle at 50% 80%, rgba(0, 170, 0, 0.7) 0%, rgba(0,170,0,0.7) 18%, transparent 19%),
+    #3aa0ff;
+}
+
+/* Mars (1.52 AU) */
+.planet--mars {
+  left: calc(var(--sun-x) + 1.52 * var(--au-scale));
+  top: 325px;
+  width: 64px;
+  height: 64px;
+  background: #d2691e;
+}
+
+/* Jupiter (5.2 AU) */
+.planet--jupiter {
+  left: calc(var(--sun-x) + 5.2 * var(--au-scale));
+  top: 325px;
+  width: 320px;
+  height: 320px;
+  background: #d2b48c;
+}
+
+/* Saturn (9.54 AU) */
+.planet--saturn {
+  left: calc(var(--sun-x) + 9.54 * var(--au-scale));
+  top: 325px;
+  width: 280px;
+  height: 280px;
+  background: #f0e6b2;
+}
+
+/* Uranus (19.2 AU) */
+.planet--uranus {
+  left: calc(var(--sun-x) + 19.2 * var(--au-scale));
+  top: 325px;
+  width: 160px;
+  height: 160px;
+  background: #7fffd4;
+}
+
+/* Neptune (30.1 AU) */
+.planet--neptune {
+  left: calc(var(--sun-x) + 30.1 * var(--au-scale));
+  top: 325px;
+  width: 152px;
+  height: 152px;
+  background: #4169e1;
+}
+
+/* Days and years explanation */
+.day-year-notes {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.day-year-notes p {
+  margin: 0.4rem 0;
+}
+
+.day-year-notes ul {
+  margin: 0.4rem 0 0.4rem 1.2rem;
+}
+
+/* TRUE SIZE STRIP (Sun, Earth, Jupiter) */
+
+.true-scale {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid #555;
+}
+
+.true-scale h2 {
+  margin-bottom: 0.5rem;
+}
+
+.true-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+
+.ts-body {
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* True size ratios (Earth = 4px) */
+.ts-earth {
+  width: 4px;
+  height: 4px;
+  background: #3aa0ff;
+}
+
+.ts-jupiter {
+  width: 45px;  /* ~11x Earth */
+  height: 45px;
+  background: #d2b48c;
+}
+
+.ts-sun {
+  width: 436px; /* ~109x Earth */
+  height: 436px;
+  background: #ffcc00;
+  border: 1px solid #ffaa00;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+}
+
+.true-scale-note {
+  margin-top: 1rem;
+  color: #ccc;
+  font-size: 0.9rem;
+  max-width: 600px;
+}
+
+/* TRUE DISTANCE STRIP */
+
+.true-distance {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid #555;
+}
+
+.true-distance p {
+  font-size: 0.95rem;
+}
+
+.distance-row {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid #444;
+  margin-top: 1rem;
+  background: #111;
+}
+
+/* each planet distance marker */
+.distance-body {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%); /* centre based on left % */
+}
+
+/* coloured dots to match planets */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sun-dot {
+  width: 18px;
+  height: 18px;
+  background: #ffcc00;
+  border: 1px solid #ffaa00;
+}
+
+.mercury-dot {
+  background: #a9a9a9;
+}
+
+.venus-dot {
+  background: #f4e1a1;
+}
+
+.earth-dot {
+  background: #3aa0ff;
+}
+
+.mars-dot {
+  background: #d2691e;
+}
+
+.jupiter-dot {
+  background: #d2b48c;
+}
+
+.saturn-dot {
+  background: #f0e6b2;
+}
+
+.uranus-dot {
+  background: #7fffd4;
+}
+
+.neptune-dot {
+  background: #4169e1;
+}
+
+.dist-label {
+  font-size: 0.9rem;
+  margin-top: 6px;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 0 4px #000;
+}
+
+.true-distance-note {
+  margin-top: 1rem;
+  color: #ccc;
+  font-size: 0.9rem;
+  max-width: 600px;
+}
